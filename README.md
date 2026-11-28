@@ -16,8 +16,8 @@ My parting gift to Arch Linux before migrating to NixOS. Automatically handle th
     <img width="413" height="147" alt="Screenshot: Failure: Other issue" src="https://github.com/user-attachments/assets/a2f27e7f-ce70-4beb-95e0-5749e8912a15" />
 
     
-## Performs
-
+## Operations
+The following sections describe operations the package regularly performes:
 ### Pacman
 - Updates
 - Enables filesdb refresher timer
@@ -26,18 +26,22 @@ My parting gift to Arch Linux before migrating to NixOS. Automatically handle th
   * CachyOS
   * Chaotic AUR
   * EndeavourOS
-### Flatpak Updates
+### Flatpak Upgrades
+Any packages installed as a Flatpak are also upgraded
 
-# Help
+# Guides
+The following sections portray information that isn't immediately obvious:
 ## Installation
+You can install arch-upgrader from the AUR:
+
 [![arch-upgrader](https://img.shields.io/aur/version/arch-upgrader?color=1793d1&label=arch-upgrader&logo=arch-linux&style=for-the-badge)](https://aur.archlinux.org/packages/arch-upgrader/ "Arch User Repository")  
 [![arch-upgrader-git](https://img.shields.io/aur/version/arch-upgrader-git?color=1793d1&label=arch-upgrader-git&logo=arch-linux&style=for-the-badge)](https://aur.archlinux.org/packages/arch-upgrader-git/ "Arch User Repository")
 
-## Configuration
-Toggle upgrade notifications
-### Current user
-**Disable**: `systemctl --user mask pacman-update_notifier_update.service`  
-**Enable**: `systemctl --user unmask pacman-update_notifier_update.service` (default)
-### All users
-**Disable**: `systemctl mask pacman-update_notifier@update.service`  
-**Enable**: `systemctl unmask pacman-update_notifier@update.service` (default)
+## Configuration: Toggling notifications
+The notifications you receive can be toggled by masking and unmasking systemd services responsible for the notifications.
+
+Commands to toggle upgrade notifications:
+| *~* | Current user | All users |
+| :--: | ----------- | --------- |
+| **Enable** (default) | `systemctl --user unmask pacman-update_notifier_update` | `systemctl unmask pacman-update_notifier@update` |
+| **Disable** | `systemctl --user mask pacman-update_notifier_update` | `systemctl mask pacman-update_notifier@update` |
